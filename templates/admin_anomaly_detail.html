@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Anomaly Details</h1>
+
+<section class="card">
+    <h2>{{ student.name }}</h2>
+    <div class="detail-grid">
+        <p><strong>Registration number:</strong> {{ student.regno }}</p>
+        <p><strong>Email:</strong> {{ student.email }}</p>
+        <p><strong>Phone:</strong> {{ student.phone or "Missing" }}</p>
+        <p><strong>Department:</strong> {{ student.department or "Missing" }}</p>
+        <p><strong>CGPA:</strong> {{ student.cgpa }}</p>
+        <p><strong>Arrears:</strong> {{ student.arrears }}</p>
+        <p><strong>Skills:</strong> {{ student.skills or "Not listed" }}</p>
+        <p><strong>Resume:</strong> {{ student.resume or "Missing" }}</p>
+    </div>
+</section>
+
+<section class="card">
+    <h2>Analysis</h2>
+    <p><span class="badge {{ result.status|lower|replace(' ', '-') }}">{{ result.status }}</span></p>
+    <div class="progress-group">
+        <label>Profile Match: {{ result.profile_match_percentage }}%</label>
+        <div class="progress"><span style="width: {{ result.profile_match_percentage }}%"></span></div>
+    </div>
+    <div class="progress-group anomaly">
+        <label>Anomaly Percentage: {{ result.anomaly_percentage }}%</label>
+        <div class="progress"><span style="width: {{ result.anomaly_percentage }}%"></span></div>
+    </div>
+</section>
+
+<section class="grid">
+    <div class="card">
+        <h2>Score Breakdown</h2>
+        <table>
+            <tr><th>Area</th><th>Score</th></tr>
+            <tr><td>Academic score</td><td>{{ result.score_breakdown.academic }} / 35</td></tr>
+            <tr><td>Arrears score</td><td>{{ result.score_breakdown.arrears }} / 20</td></tr>
+            <tr><td>Skill coverage score</td><td>{{ result.score_breakdown.skills }} / 25</td></tr>
+            <tr><td>Company coverage score</td><td>{{ result.score_breakdown.company_coverage }} / 20</td></tr>
+        </table>
+    </div>
+    <div class="card">
+        <h2>Deviation Reasons</h2>
+        <ul>
+            {% for reason in result.reasons %}
+            <li>{{ reason }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+    <div class="card">
+        <h2>Matched Conditions</h2>
+        <ul>
+            {% for condition in result.matched_conditions %}
+            <li>{{ condition }}</li>
+            {% else %}
+            <li>No matched conditions recorded.</li>
+            {% endfor %}
+        </ul>
+    </div>
+    <div class="card">
+        <h2>Failed Conditions</h2>
+        <ul>
+            {% for condition in result.failed_conditions %}
+            <li>{{ condition }}</li>
+            {% else %}
+            <li>No failed conditions recorded.</li>
+            {% endfor %}
+        </ul>
+    </div>
+</section>
+
+<section class="grid">
+    <div class="card">
+        <h2>Relevant Skills</h2>
+        <p><strong>Matched:</strong> {{ result.matched_relevant_skills|join(", ") or "None" }}</p>
+        <p><strong>Missing:</strong> {{ result.missing_relevant_skills|join(", ") or "None" }}</p>
+    </div>
+    <div class="card">
+        <h2>Company Eligibility</h2>
+        <p><strong>Eligible:</strong> {{ result.eligible_company_count }} / {{ result.company_count }}</p>
+        <p><strong>Percentage:</strong> {{ result.eligible_company_percentage }}%</p>
+    </div>
+    <div class="card">
+        <h2>Improvement Suggestions</h2>
+        <ul>{% for suggestion in result.improvement_suggestions %}<li>{{ suggestion }}</li>{% endfor %}</ul>
+    </div>
+</section>
+
+<p><a class="button secondary" href="{{ url_for('admin_anomalies') }}">Back to report</a></p>
+{% endblock %}

@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Student Analysis</h1>
+
+<section class="summary-grid">
+    <div class="card"><span>Total Students</span><strong>{{ summary.total }}</strong></div>
+    <div class="card"><span>Perfect Profiles</span><strong>{{ summary.anomaly.counts["Perfect Profile"] }}</strong><small>{{ summary.anomaly.percentages["Perfect Profile"] }}%</small></div>
+    <div class="card"><span>Profile Deviated</span><strong>{{ summary.anomaly.counts["Profile Deviated"] }}</strong><small>{{ summary.anomaly.percentages["Profile Deviated"] }}%</small></div>
+    <div class="card"><span>Not Suitable</span><strong>{{ summary.anomaly.counts["Not Suitable"] }}</strong><small>{{ summary.anomaly.percentages["Not Suitable"] }}%</small></div>
+    <div class="card"><span>Likely Eligible</span><strong>{{ summary.prediction_counts["Likely Eligible"] }}</strong><small>{{ summary.prediction_percentages["Likely Eligible"] }}%</small></div>
+    <div class="card"><span>Needs Improvement</span><strong>{{ summary.prediction_counts["Needs Improvement"] }}</strong><small>{{ summary.prediction_percentages["Needs Improvement"] }}%</small></div>
+    <div class="card"><span>Not Eligible Currently</span><strong>{{ summary.prediction_counts["Not Eligible Currently"] }}</strong><small>{{ summary.prediction_percentages["Not Eligible Currently"] }}%</small></div>
+</section>
+
+<section class="charts-grid">
+    <div class="card">
+        <h2>Overall Student Profile Analysis</h2>
+        <p class="muted">Distribution of student profiles after anomaly checking.</p>
+        <div class="chart-box"><canvas id="profileDoughnut"></canvas></div>
+    </div>
+    <div class="card">
+        <h2>Student Profile Status</h2>
+        <p class="muted">Comparison of profile quality after anomaly detection.</p>
+        <div class="chart-box"><canvas id="profileBar"></canvas></div>
+    </div>
+</section>
+
+<section class="card">
+    <h2>Students</h2>
+    <p class="muted">This is a rule-based educational estimate, not a final recruitment decision or a trained machine-learning prediction.</p>
+    <div class="table-wrap">
+        <table>
+            <tr>
+                <th>Registration Number</th>
+                <th>Name</th>
+                <th>Eligible Companies</th>
+                <th>Eligibility Percentage</th>
+                <th>Profile Match</th>
+                <th>Anomaly Percentage</th>
+                <th>Prediction</th>
+                <th>Status</th>
+                <th>View</th>
+            </tr>
+            {% for row in rows %}
+            <tr>
+                <td>{{ row.student.regno }}</td>
+                <td>{{ row.student.name }}</td>
+                <td>{{ row.analysis.eligible_company_count }} / {{ row.analysis.company_count }}</td>
+                <td>{{ row.analysis.eligible_company_percentage }}%</td>
+                <td>{{ row.analysis.profile_match_percentage }}%</td>
+                <td>{{ row.analysis.anomaly_percentage }}%</td>
+                <td><span class="badge prediction">{{ row.analysis.category }}</span></td>
+                <td><span class="badge {{ row.analysis.status|lower|replace(' ', '-') }}">{{ row.analysis.status }}</span></td>
+                <td><a class="button small" href="{{ url_for('admin_student_analysis_detail', student_id=row.student.id) }}">View</a></td>
+            </tr>
+            {% else %}
+            <tr><td colspan="9">No registered students found.</td></tr>
+            {% endfor %}
+        </table>
+    </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    const analysisChartData = {{ chart_data|tojson }};
+    const colors = ["#16a34a", "#f59e0b", "#dc2626"];
+
+    new Chart(document.getElementById("profileDoughnut"), {
+        type: "doughnut",
+        data: {
+            labels: analysisChartData.anomaly.labels,
+            datasets: [{ data: analysisChartData.anomaly.counts, backgroundColor: colors }]
+        }
+    });
+
+    new Chart(document.getElementById("profileBar"), {
+        type: "bar",
+        data: {
+            labels: analysisChartData.anomaly.labels,
+            datasets: [{ data: analysisChartData.anomaly.counts, backgroundColor: colors }]
+        },
+        options: { plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { precision: 0 } } } }
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+{% if admin %}
+<h1>Student Eligibility Results</h1>
+<table>
+    <tr><th>Student</th><th>Company</th><th>Status</th><th>Explanation</th></tr>
+    {% for row in results %}
+    <tr>
+        <td>{{ row.student.name }}</td>
+        <td>{{ row.company.company_name }}</td>
+        <td><span class="status {{ 'ok' if row.result.eligible else 'no' }}">{{ "Eligible" if row.result.eligible else "Not Eligible" }}</span></td>
+        <td>{{ row.result.explanation }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<h1>Check Eligibility</h1>
+<form class="form-card" method="post">
+    <label>Company
+        <select name="company_id" required>
+            {% for company in companies %}
+            <option value="{{ company.id }}">{{ company.company_name }}</option>
+            {% endfor %}
+        </select>
+    </label>
+    <button type="submit">Check</button>
+</form>
+{% if result %}
+<section class="card">
+    <h2>{{ selected_company.company_name }}</h2>
+    <p><span class="status {{ 'ok' if result.eligible else 'no' }}">{{ "Eligible" if result.eligible else "Not Eligible" }}</span></p>
+    <p>{{ result.explanation }}</p>
+    <h3>Matched Conditions</h3>
+    <ul>{% for item in result.matched_conditions %}<li>{{ item }}</li>{% endfor %}</ul>
+    <h3>Failed Conditions</h3>
+    <ul>{% for item in result.failed_conditions %}<li>{{ item }}</li>{% else %}<li>None</li>{% endfor %}</ul>
+    <h3>Skills</h3>
+    <p><strong>Matched:</strong> {{ result.matched_skills|join(", ") or "None" }}</p>
+    <p><strong>Missing:</strong> {{ result.missing_skills|join(", ") or "None" }}</p>
+    <p><strong>Skill match:</strong> {{ result.skill_match_percentage }}%</p>
+</section>
+{% endif %}
+{% endif %}
+{% endblock %}

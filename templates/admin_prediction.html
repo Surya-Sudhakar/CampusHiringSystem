@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Admin Prediction Report</h1>
+
+<section class="card">
+    <p>This is a rule-based educational estimate, not a final recruitment decision or a trained machine-learning prediction.</p>
+    <p>Total companies considered: {{ companies|length }}</p>
+</section>
+
+<section class="card">
+    <h2>Student Predictions</h2>
+    <div class="table-wrap">
+        <table>
+            <tr>
+                <th>Registration number</th>
+                <th>Student name</th>
+                <th>CGPA</th>
+                <th>Arrears</th>
+                <th>Skills</th>
+                <th>Eligible companies</th>
+                <th>Eligible-company %</th>
+                <th>Prediction score</th>
+                <th>Prediction category</th>
+                <th>Explanation</th>
+            </tr>
+            {% for row in results %}
+            <tr>
+                <td>{{ row.student.regno }}</td>
+                <td>{{ row.student.name }}</td>
+                <td>{{ row.student.cgpa }}</td>
+                <td>{{ row.student.arrears }}</td>
+                <td>{{ row.student.skills or "Not listed" }}</td>
+                <td>{{ row.prediction.eligible_company_count }} / {{ row.prediction.company_count }}</td>
+                <td>{{ row.prediction.eligible_company_percentage }}%</td>
+                <td>
+                    <div class="compact-progress">
+                        <span>{{ row.prediction.score }}%</span>
+                        <div class="progress"><span style="width: {{ row.prediction.score }}%"></span></div>
+                    </div>
+                </td>
+                <td><span class="badge prediction">{{ row.prediction.category }}</span></td>
+                <td>{{ row.prediction.explanation }}</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="10">No registered students found.</td></tr>
+            {% endfor %}
+        </table>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Placement Prediction</h1>
+<section class="card">
+    <p>{{ result.disclaimer }}</p>
+    <div class="score">{{ result.score }}</div>
+    <p><span class="status ok">{{ result.category }}</span></p>
+    <p>{{ result.explanation }}</p>
+</section>
+{% endblock %}

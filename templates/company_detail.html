@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ company.company_name }}</h1>
+<section class="card">
+    <p>{{ company.description or "Campus hiring opportunity." }}</p>
+    <p><strong>Minimum CGPA:</strong> {{ company.min_cgpa }}</p>
+    <p><strong>Maximum Arrears:</strong> {{ company.max_arrears }}</p>
+    <p><strong>Required Skills:</strong> {{ company.required_skills or "Not specified" }}</p>
+</section>
+<section class="card">
+    <h2>Your Eligibility</h2>
+    <p><span class="status {{ 'ok' if result.eligible else 'no' }}">{{ "Eligible to Apply" if result.eligible else "Not Eligible Currently" }}</span></p>
+    <p>{{ result.explanation }}</p>
+    <h3>Matched Conditions</h3>
+    <ul>{% for item in result.matched_conditions %}<li>{{ item }}</li>{% endfor %}</ul>
+    <h3>Failed Conditions</h3>
+    <ul>{% for item in result.failed_conditions %}<li>{{ item }}</li>{% else %}<li>None</li>{% endfor %}</ul>
+    <p><strong>Matched Skills:</strong> {{ result.matched_skills|join(", ") or "None" }}</p>
+    <p><strong>Missing Skills:</strong> {{ result.missing_skills|join(", ") or "None" }}</p>
+    <p><strong>Skill Match:</strong> {{ result.skill_match_percentage }}%</p>
+</section>
+{% endblock %}

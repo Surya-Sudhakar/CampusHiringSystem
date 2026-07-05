@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block content %}
+{% if admin %}
+<h1>Admin Dashboard</h1>
+<section class="summary-grid">
+    <div class="card">
+        <span>Total Students</span>
+        <strong>{{ students|length }}</strong>
+    </div>
+    <div class="card">
+        <span>Total Companies</span>
+        <strong>{{ companies|length }}</strong>
+    </div>
+    <div class="card">
+        <span>Perfect Profiles</span>
+        <strong>{{ summary.anomaly.counts["Perfect Profile"] }}</strong>
+    </div>
+    <div class="card">
+        <span>Profile Deviated</span>
+        <strong>{{ summary.anomaly.counts["Profile Deviated"] }}</strong>
+    </div>
+    <div class="card">
+        <span>Not Suitable</span>
+        <strong>{{ summary.anomaly.counts["Not Suitable"] }}</strong>
+    </div>
+    <div class="card">
+        <span>Likely Eligible students</span>
+        <strong>{{ summary.prediction_counts["Likely Eligible"] }}</strong>
+    </div>
+    <div class="card">
+        <span>Needs Improvement students</span>
+        <strong>{{ summary.prediction_counts["Needs Improvement"] }}</strong>
+    </div>
+    <div class="card">
+        <span>Not Eligible Currently students</span>
+        <strong>{{ summary.prediction_counts["Not Eligible Currently"] }}</strong>
+    </div>
+</section>
+<section class="card">
+    <h2>Quick Actions</h2>
+    <div class="actions">
+        <a class="button" href="{{ url_for('admin_students') }}">View Students</a>
+        <a class="button" href="{{ url_for('admin_companies') }}">Manage Companies</a>
+        <a class="button" href="{{ url_for('admin_student_analysis') }}">View Student Analysis</a>
+    </div>
+</section>
+<section class="card">
+    <h2>Recent Students</h2>
+    {% if recent_students %}
+        <ul class="reason-list">
+            {% for student in recent_students %}
+            <li>{{ student.regno }} - {{ student.name }} ({{ student.department }})</li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No registered students found.</p>
+    {% endif %}
+</section>
+{% else %}
+<h1>Welcome, {{ student.name }}</h1>
+<section class="summary-grid">
+    <div class="card"><span>CGPA</span><strong>{{ student.cgpa }}</strong></div>
+    <div class="card"><span>Arrears</span><strong>{{ student.arrears }}</strong></div>
+    <div class="card"><span>Companies</span><strong>{{ companies|length }}</strong></div>
+    <div class="card"><span>Profile Match</span><strong>{{ prediction.category }} ({{ prediction.score }})</strong></div>
+</section>
+<section class="card">
+    <h2>Profile</h2>
+    <p><strong>Reg No:</strong> {{ student.regno }}</p>
+    <p><strong>Department:</strong> {{ student.department }}</p>
+    <p><strong>Skills:</strong> {{ student.skills or "Not listed" }}</p>
+    <p><a class="button small" href="{{ url_for('profile') }}">View My Profile</a></p>
+</section>
+{% endif %}
+{% endblock %}

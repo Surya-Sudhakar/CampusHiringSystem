@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Rule-Based Anomaly Check</h1>
+<section class="card">
+    <p>This module uses understandable validation rules, not advanced artificial intelligence.</p>
+    {% if result.has_anomalies %}
+    <p><span class="status no">Issues Found</span></p>
+    <ul>{% for item in result.anomalies %}<li>{{ item }}</li>{% endfor %}</ul>
+    {% else %}
+    <p><span class="status ok">No Issues Found</span></p>
+    {% endif %}
+</section>
+{% endblock %}

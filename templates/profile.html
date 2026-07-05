@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>My Profile</h1>
+<section class="card">
+    <div class="detail-grid">
+        <p><strong>Registration Number:</strong> {{ student.regno }}</p>
+        <p><strong>Name:</strong> {{ student.name }}</p>
+        <p><strong>Email:</strong> {{ student.email }}</p>
+        <p><strong>Phone:</strong> {{ student.phone or "Not listed" }}</p>
+        <p><strong>Department:</strong> {{ student.department }}</p>
+        <p><strong>CGPA:</strong> {{ student.cgpa }}</p>
+        <p><strong>Arrears:</strong> {{ student.arrears }}</p>
+        <p><strong>Skills:</strong> {{ student.skills or "Not listed" }}</p>
+        <p><strong>Resume:</strong> {{ student.resume or "Not uploaded" }}</p>
+    </div>
+    <a class="button" href="{{ url_for('edit_profile') }}">Update Profile</a>
+</section>
+{% endblock %}

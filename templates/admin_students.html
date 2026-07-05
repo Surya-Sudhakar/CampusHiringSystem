@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Students</h1>
+<section class="card">
+    <div class="table-wrap">
+        <table>
+            <tr>
+                <th>Registration Number</th>
+                <th>Name</th>
+                <th>Department</th>
+                <th>CGPA</th>
+                <th>Arrears</th>
+                <th>Action</th>
+            </tr>
+            {% for row in rows %}
+            <tr>
+                <td>{{ row.student.regno }}</td>
+                <td>{{ row.student.name }}</td>
+                <td>{{ row.student.department }}</td>
+                <td>{{ row.student.cgpa }}</td>
+                <td>{{ row.student.arrears }}</td>
+                <td><a class="button small" href="{{ url_for('admin_student_analysis_detail', student_id=row.student.id) }}">View Analysis</a></td>
+            </tr>
+            {% else %}
+            <tr><td colspan="6">No registered students found.</td></tr>
+            {% endfor %}
+        </table>
+    </div>
+</section>
+{% endblock %}

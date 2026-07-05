@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Student Profile Analysis</h1>
+<section class="card">
+    <h2>Student Details</h2>
+    <div class="detail-grid">
+        <p><strong>Registration Number:</strong> {{ student.regno }}</p>
+        <p><strong>Name:</strong> {{ student.name }}</p>
+        <p><strong>Email:</strong> {{ student.email }}</p>
+        <p><strong>Phone:</strong> {{ student.phone or "Missing" }}</p>
+        <p><strong>Department:</strong> {{ student.department }}</p>
+        <p><strong>CGPA:</strong> {{ student.cgpa }}</p>
+        <p><strong>Arrears:</strong> {{ student.arrears }}</p>
+        <p><strong>Skills:</strong> {{ student.skills or "Not listed" }}</p>
+        <p><strong>Resume:</strong> {{ student.resume or "Missing" }}</p>
+    </div>
+    <a class="button secondary" href="{{ url_for('admin_students') }}">Back to Students</a>
+</section>
+
+<section class="card">
+    <h2>Profile Match Analysis</h2>
+    <p>
+        <span class="badge {{ result.status|lower|replace(' ', '-') }}">{{ result.status }}</span>
+    </p>
+    <div class="progress-group">
+        <label>Profile Match: {{ result.profile_match_percentage }}%</label>
+        <div class="progress"><span style="width: {{ result.profile_match_percentage }}%"></span></div>
+    </div>
+    <div class="progress-group anomaly">
+        <label>Anomaly Percentage: {{ result.anomaly_percentage }}%</label>
+        <div class="progress"><span style="width: {{ result.anomaly_percentage }}%"></span></div>
+    </div>
+    <p><strong>Status:</strong> {{ result.status }}</p>
+    <p><strong>Prediction:</strong> {{ result.category }}</p>
+    <p class="muted">This is a rule-based educational estimate, not a final recruitment decision or a trained machine-learning prediction.</p>
+    <p><strong>Formula:</strong> Anomaly Percentage = 100 - Profile Match</p>
+    <h3>Score Breakdown</h3>
+    <div class="detail-grid">
+        <p><strong>Academic Score:</strong> {{ result.score_breakdown.academic }} / 35</p>
+        <p><strong>Arrears Score:</strong> {{ result.score_breakdown.arrears }} / 20</p>
+        <p><strong>Skill Coverage Score:</strong> {{ result.score_breakdown.skills }} / 25</p>
+        <p><strong>Company Coverage Score:</strong> {{ result.score_breakdown.company_coverage }} / 20</p>
+    </div>
+</section>
+
+<section class="card">
+    <h2>Eligibility Summary</h2>
+    <div class="detail-grid">
+        <p><strong>Eligible companies:</strong> {{ result.eligible_company_count }}</p>
+        <p><strong>Total companies:</strong> {{ result.company_count }}</p>
+        <p><strong>Eligibility percentage:</strong> {{ result.eligible_company_percentage }}%</p>
+        <p><strong>Eligible company names:</strong> {% for item in result.eligible_companies %}{{ item.company.company_name }}{% if not loop.last %}, {% endif %}{% else %}None{% endfor %}</p>
+        <p><strong>Ineligible company names:</strong> {% for item in result.ineligible_companies %}{{ item.company.company_name }}{% if not loop.last %}, {% endif %}{% else %}None{% endfor %}</p>
+    </div>
+</section>
+
+<section class="card">
+    <h2>Skill Analysis</h2>
+    <div class="detail-grid">
+        <p><strong>Matched Relevant Skills:</strong> {{ result.matched_relevant_skills|join(", ") or "None" }}</p>
+        <p><strong>Missing Relevant Skills:</strong> {{ result.missing_relevant_skills|join(", ") or "None" }}</p>
+    </div>
+</section>
+
+<section class="grid">
+    <div class="card">
+        <h2>Reasons for Deviation</h2>
+        <ul>
+            {% for reason in result.reasons %}
+            <li>{{ reason }}</li>
+            {% else %}
+            <li>No major deviation reasons.</li>
+            {% endfor %}
+        </ul>
+    </div>
+    <div class="card">
+        <h2>Suggestions for Improvement</h2>
+        <ul>
+            {% for suggestion in result.improvement_suggestions %}
+            <li>{{ suggestion }}</li>
+            {% else %}
+            <li>Maintain the current profile strength.</li>
+            {% endfor %}
+        </ul>
+    </div>
+</section>
+{% endblock %}

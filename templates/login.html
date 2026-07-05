@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ "Admin" if mode == "admin" else "Student" }} Login</h1>
+<form class="form-card" method="post">
+    {% if mode == "admin" %}
+        <label>Username <input name="username" required></label>
+    {% else %}
+        <label>Email <input type="email" name="email" required></label>
+    {% endif %}
+    <label>Password <input type="password" name="password" required></label>
+    <button type="submit">Log In</button>
+</form>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Profile Feedback</h1>
+<section class="card">
+    <p>{{ result.disclaimer }}</p>
+    <div class="score">{{ result.score }}</div>
+    <p><span class="status {{ 'ok' if result.score >= 75 else 'no' }}">{{ result.student_label }}</span></p>
+    <p><strong>Eligible-company percentage:</strong> {{ result.eligible_company_percentage }}%</p>
+    <p><strong>Resume status:</strong> {{ result.resume_status }}</p>
+</section>
+<section class="grid">
+    <div class="card">
+        <h2>Academic Strengths</h2>
+        <ul>{% for item in result.academic_strengths %}<li>{{ item }}</li>{% else %}<li>No academic strengths recorded yet.</li>{% endfor %}</ul>
+    </div>
+    <div class="card">
+        <h2>Academic Concerns</h2>
+        <ul>{% for item in result.academic_concerns %}<li>{{ item }}</li>{% else %}<li>No major academic concerns.</li>{% endfor %}</ul>
+    </div>
+    <div class="card">
+        <h2>Relevant Skill Strengths</h2>
+        <p>{{ result.relevant_skill_strengths|join(", ") or "No matching company-requested skills yet." }}</p>
+    </div>
+    <div class="card">
+        <h2>Missing Frequently Requested Skills</h2>
+        <p>{{ result.missing_relevant_skills|join(", ") or "No missing company-requested skills." }}</p>
+    </div>
+</section>
+<section class="card">
+    <h2>Improvement Suggestions</h2>
+    <ul>{% for item in result.improvement_suggestions %}<li>{{ item }}</li>{% endfor %}</ul>
+</section>
+{% endblock %}
